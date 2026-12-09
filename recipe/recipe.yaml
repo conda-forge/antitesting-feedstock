@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  name: antitesting
+  version: "0.0.13"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/antitesting-${{ version }}.tar.gz
+  sha256: cdd41671a5e698b39c5c0f8e95f674586b9c90aee22fb58d004573c4ebe6e600
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools ==68.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - typing-extensions
+
+tests:
+  - python:
+      imports:
+        - antitesting
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A Pytest plugin that allows you to describe disabled tests in one or more files.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/pomponchik/antitesting
+
+extra:
+  recipe-maintainers:
+    - thewchan
