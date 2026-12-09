@@ -1,13 +1,13 @@
 {% set name = "antitesting" %}
-{% set version = "0.0.12" %}
+{% set version = "0.0.13" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/antitesting-{{ version }}.tar.gz
-  sha256: e9f85b57b63b5ba6017d1f720dfa5527c57a8b73b2827acea551af06bc04ef3a
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/antitesting-{{ version }}.tar.gz
+  sha256: cdd41671a5e698b39c5c0f8e95f674586b9c90aee22fb58d004573c4ebe6e600
 
 build:
   noarch: python
